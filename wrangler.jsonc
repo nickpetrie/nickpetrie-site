@@ -19,7 +19,9 @@
     // (used while trying it out, until bots started signing people up in late November 2026).
     "TURNSTILE_MODE": "enforce"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // At most 5 sign-up attempts a minute from one IP address (worker/subscribe.js).
+  "ratelimits": [{ "name": "SUBSCRIBE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
   // Secret, set once with: npx wrangler secret put BEEHIIV_API_KEY
   // Custom domain (www.nickpetrie.co) is added at cutover, not before.
 }
