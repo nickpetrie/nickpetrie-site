@@ -15,8 +15,9 @@
   },
   "vars": {
     "BEEHIIV_PUBLICATION_ID": "pub_dc13bc61-8017-4e9f-9827-57bbd16ff777",
-    // "log" while trying Turnstile out; remove (or set "enforce") to block failed checks.
-    "TURNSTILE_MODE": "log"
+    // "enforce": sign-ups that fail Cloudflare Turnstile are refused. "log" only records the result
+    // (used while trying it out, until bots started signing people up in late November 2026).
+    "TURNSTILE_MODE": "enforce"
   },
   "observability": { "enabled": true }
   // Secret, set once with: npx wrangler secret put BEEHIIV_API_KEY

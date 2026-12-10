@@ -39,7 +39,7 @@ Before the switch, `www` was a CNAME to `nick-petrie.ghost.io` and the bare doma
 
 **Storage:** D1 `nickpetrie-studio` (`c6080381-5b9b-44c0-bee0-19de01eff234`); R2 `nickpetrie-social` (Studio images and PDFs at the root, Studio's screens under `studio-web/`, backups under `backups/`).
 
-**Other:** Web Analytics for nickpetrie.co uses Cloudflare's automatic setup (the site adds no script of its own, so visits aren't counted twice). Turnstile widget "nickpetrie.co newsletter sign-up" (managed) covers nickpetrie.co, www and the workers.dev preview: site key in `src/site.ts`, secret in `TURNSTILE_SECRET`. `TURNSTILE_MODE` in `wrangler.jsonc`: `log` records results without blocking; remove it to block failed checks.
+**Other:** Web Analytics for nickpetrie.co uses Cloudflare's automatic setup (the site adds no script of its own, so visits aren't counted twice). Turnstile widget "nickpetrie.co newsletter sign-up" (managed) covers nickpetrie.co, www and the workers.dev preview: site key in `src/site.ts`, secret in `TURNSTILE_SECRET`. `TURNSTILE_MODE` in `wrangler.jsonc` is `enforce` (since 10 December 2026, after a bot signed up around 800 real people's addresses from 24 November): failed checks are refused. `log` records results without blocking.
 
 **Secrets:**
 
