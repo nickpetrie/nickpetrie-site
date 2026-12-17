@@ -77,6 +77,7 @@ const soloNick = authors.length === 1 && authors[0].id === 'nick';
   published={post?.data.date}
   modified={d.updated}
   noindex={post?.data.noindex}
+  canonical={post?.data.originallyPublished?.url}
   section={post ? '/writing/' : undefined}
   jsonLd={jsonLd}
 >
@@ -94,6 +95,12 @@ const soloNick = authors.length === 1 && authors[0].id === 'nick';
           <>{i > 0 && ' and '}<a href={a.id === 'nick' ? '/about/' : `/author/${a.id}/`} rel="author">{a.data.name}</a></>
         ))}{' '}
         · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.originallyPublished && (
+          <>
+            <br />First published at <a href={post.data.originallyPublished.url}>{post.data.originallyPublished.name}</a>
+            {post.data.originallyPublished.note ? `, ${post.data.originallyPublished.note}` : ''}.
+          </>
+        )}
       </p>
     )}
     {entry.id === 'about' && <figure class="portrait inline"><Portrait size={200} eager /></figure>}

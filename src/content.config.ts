@@ -25,6 +25,9 @@ const posts = defineCollection({
       newsletter: z.object({ issue: z.number(), beehiivSlug: z.string().optional() }).optional(),
       // Hand-picked "Read next" posts, by slug.
       related: z.array(z.string()).default([]),
+      // Written for and first published elsewhere (e.g. a Nieman Lab prediction). The page's canonical link
+      // points at `url`, the post says where it first ran, and the sitemap leaves it out.
+      originallyPublished: z.object({ name: z.string(), url: z.string().url(), note: z.string().optional() }).optional(),
       // Thin or link-only posts: still online, but kept out of search, the sitemap and home page.
       noindex: z.boolean().default(false),
       draft: z.boolean().default(false),

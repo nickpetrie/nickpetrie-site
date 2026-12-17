@@ -10,11 +10,13 @@ interface Props {
   published?: Date;
   modified?: Date;
   noindex?: boolean;
+  // Another site's address, for pieces first published there. Defaults to this page.
+  canonical?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
 const { title, description, image, type = 'website', published, modified, noindex = false, jsonLd = [] } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image ?? '/og/default.png', site.url).href;
 const fullTitle = Astro.url.pathname === '/' ? site.title : `${title} | ${site.name}`;
 
