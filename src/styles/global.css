@@ -94,7 +94,12 @@ img { max-width: 100%; height: auto; }
 .block { margin-block: 44px; }
 .section-title { font: 400 clamp(36px, 5vw, 46px)/1.08 var(--display); letter-spacing: -.01em; margin: 0 0 8px; }
 .hills { border-top: 6px solid var(--ink); padding-top: 22px; margin-top: 56px; }
-.hills .intro { margin: 0 0 14px; }
+.hills .section-title { margin-bottom: 14px; }
+/* The newest piece, in the home page intro for 45 days after it goes up (src/pages/index.astro). */
+.latest { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 19px; }
+.latest .label { display: inline; margin: 0 8px 0 0; background: var(--yellow); color: #1F2834; padding: 3px 7px; }
+.latest a { font-weight: 600; }
+.latest .when { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
 .hills .entry h3 { font-size: 21px; }
 @media (min-width: 760px) { .hills .entry h3 { font-size: 23px; } }
 .intro { margin-top: -4px; }
